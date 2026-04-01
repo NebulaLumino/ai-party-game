@@ -37,7 +37,7 @@ export default function Home() {
       const res = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ formData, systemPrompt: '' + sp_esc + '' }),
+        body: JSON.stringify({ formData, systemPrompt: "Generate complete party games including: 3 complete party game descriptions with rules, materials needed, variation options, debrief questions per game, 10 quick icebreaker alternatives, flow management tips, optional competitive scoring system, and accessibility notes for mixed-ability groups." }),
       });
       const data = await res.json();
       if (data.error) { setError(data.error); return; }
@@ -54,7 +54,7 @@ export default function Home() {
       <div className="max-w-4xl mx-auto p-6">
         <header className="mb-8">
           <h1 className={"text-3xl font-bold bg-gradient-to-r from-indigo-500 to-blue-600 bg-clip-text text-transparent"}>
-            {'' + title_esc + ''}
+            "AI Party Game & Icebreaker Generator"
           </h1>
           <p className="text-zinc-400 mt-2 text-sm">Fill in the options below and generate your game content instantly.</p>
         </header>
